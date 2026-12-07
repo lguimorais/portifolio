@@ -1,21 +1,15 @@
 import { useEffect, useRef } from "react";
 
 // Fundo de galáxia: estrelas piscando em 3 camadas com parallax do mouse/scroll + estrelas cadentes.
-// [ícone, duração (s), atraso (s), início x/y, fim x/y, giro]: 2 de cada, entrando por todos os lados
+// ícones (Icons8) que flutuam e colidem entre si: 2 de cada da família + o Rick sorrindo
 const floaters = [
-  ["morty", 55, 0, "-15vw", "70vh", "115vw", "40vh", "380deg"],
-  ["morty", 70, -35, "110vw", "15vh", "-20vw", "85vh", "-300deg"],
-  ["summer", 65, -10, "30vw", "-20vh", "70vw", "115vh", "260deg"],
-  ["summer", 80, -50, "-15vw", "20vh", "115vw", "75vh", "-420deg"],
-  ["beth", 75, -20, "80vw", "115vh", "20vw", "-20vh", "320deg"],
-  ["beth", 90, -65, "110vw", "60vh", "-20vw", "5vh", "400deg"],
-  ["jerry", 60, -25, "-15vw", "95vh", "60vw", "-20vh", "-360deg"],
-  ["jerry", 85, -55, "55vw", "-20vh", "105vw", "110vh", "280deg"],
+  "morty-smith", "morty-smith", "summer-smith", "summer-smith",
+  "beth-smith", "beth-smith", "jerry-smith", "jerry-smith", "rick-sanchez-comic",
 ];
-
 
 export default function Galaxy() {
   const ref = useRef(null);
+  const imgs = useRef([]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -23,6 +17,40 @@ export default function Galaxy() {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tints = ["255,255,255", "255,255,255", "200,220,255", "255,235,210", "190,255,170"];
     let w, h, stars = [], shooting = [], raf, mx = 0, my = 0;
+
+    // cada ícone é um círculo com velocidade e giro; quica nos outros e atravessa as bordas
+    const size = () => (innerWidth < 768 ? 56 : 80);
+    const bodies = floaters.map(() => {
+      const ang = Math.random() * Math.PI * 2, sp = 0.35 + Math.random() * 0.45;
+      return { x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: Math.random() * 360, va: (Math.random() - 0.5) * 0.6 };
+    });
+
+    const step = () => {
+      const d = size(), r = d * 0.42;
+      for (const b of bodies) {
+        b.x += b.vx; b.y += b.vy; b.a += b.va;
+        if (b.x < -d) b.x = w + d; else if (b.x > w + d) b.x = -d;
+        if (b.y < -d) b.y = h + d; else if (b.y > h + d) b.y = -d;
+      }
+      for (let i = 0; i < bodies.length; i++)
+        for (let j = i + 1; j < bodies.length; j++) {
+          const p = bodies[i], q = bodies[j];
+          const dx = q.x - p.x, dy = q.y - p.y, dist = Math.hypot(dx, dy) || 1;
+          if (dist >= 2 * r) continue;
+          const nx = dx / dist, ny = dy / dist;
+          const rel = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny;
+          if (rel > 0) { // se aproximando: choque elástico (massas iguais) + um tranco no giro
+            p.vx -= rel * nx; p.vy -= rel * ny; q.vx += rel * nx; q.vy += rel * ny;
+            p.va = -p.va + (Math.random() - 0.5); q.va = -q.va + (Math.random() - 0.5);
+          }
+          const push = (2 * r - dist) / 2; // separa para não grudarem
+          p.x -= nx * push; p.y -= ny * push; q.x += nx * push; q.y += ny * push;
+        }
+      bodies.forEach((b, i) => {
+        const el = imgs.current[i];
+        if (el) el.style.transform = `translate(${b.x - d / 2}px, ${b.y - d / 2}px) rotate(${b.a}deg)`;
+      });
+    };
 
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -39,7 +67,7 @@ export default function Galaxy() {
           tint: tints[(Math.random() * tints.length) | 0],
         };
       });
-      if (still) draw(0);
+      if (still) { draw(0); step(); }
     };
 
     const draw = (t) => {
@@ -69,7 +97,7 @@ export default function Galaxy() {
       }
     };
 
-    const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
+    const loop = (t) => { draw(t); step(); raf = requestAnimationFrame(loop); };
     const onMove = (e) => { mx = e.clientX / w - 0.5; my = e.clientY / h - 0.5; };
 
     resize();
@@ -89,14 +117,14 @@ export default function Galaxy() {
       <div className="absolute top-1/3 -right-52 size-[36rem] rounded-full bg-portal/10 blur-[140px]" />
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
-      {/* família perdida no espaço: cada um com rota, velocidade e atraso próprios */}
-      {floaters.map(([name, dur, delay, x0, y0, x1, y1, rot], i) => (
+      {/* família perdida no espaço, posicionada pelo loop de física acima */}
+      {floaters.map((name, i) => (
         <img
           key={i}
-          src={`images/icons8-${name}-smith.png`}
+          ref={(el) => (imgs.current[i] = el)}
+          src={`images/icons8-${name}.png`}
           alt=""
-          style={{ animationDuration: `${dur}s`, animationDelay: `${delay}s`, "--x0": x0, "--y0": y0, "--x1": x1, "--y1": y1, "--rot": rot }}
-          className="absolute left-0 top-0 w-14 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-20"
+          className="absolute left-0 top-0 w-14 invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] will-change-transform md:w-20"
         />
       ))}
     </div>
