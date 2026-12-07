@@ -7,6 +7,10 @@ const floaters = [
   "beth-smith", "beth-smith", "jerry-smith", "jerry-smith", "rick-sanchez-comic",
 ];
 
+// shortcut: a quantidade é decidida no carregamento; girar o celular para paisagem não muda, recarregar resolve
+// no celular fica 1 de cada da família (4 ícones) para não travar
+const items = innerWidth < 768 ? floaters.filter((_, i) => i % 2 === 0 && i < 8) : floaters;
+
 export default function Galaxy() {
   const ref = useRef(null);
   const imgs = useRef([]);
@@ -20,7 +24,7 @@ export default function Galaxy() {
 
     // cada ícone é um círculo com velocidade e giro; quica nos outros e atravessa as bordas
     const size = () => (innerWidth < 768 ? 56 : 80);
-    const bodies = floaters.map(() => {
+    const bodies = items.map(() => {
       const ang = Math.random() * Math.PI * 2, sp = 0.35 + Math.random() * 0.45;
       return { x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, a: Math.random() * 360, va: (Math.random() - 0.5) * 0.6 };
     });
@@ -119,7 +123,7 @@ export default function Galaxy() {
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
       {/* família perdida no espaço, posicionada pelo loop de física acima */}
-      {floaters.map((name, i) => (
+      {items.map((name, i) => (
         <img
           key={i}
           ref={(el) => (imgs.current[i] = el)}
