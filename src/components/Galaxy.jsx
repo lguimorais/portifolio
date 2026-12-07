@@ -1,6 +1,14 @@
 import { useEffect, useRef } from "react";
 
 // Fundo de galáxia: estrelas piscando em 3 camadas com parallax do mouse/scroll + estrelas cadentes.
+// [ícone, duração (s), atraso (s), altura de entrada, altura de saída]
+const floaters = [
+  ["morty", 60, 0, "75vh", "55vh"],
+  ["summer", 75, -30, "20vh", "80vh"],
+  ["beth", 90, -60, "50vh", "10vh"],
+  ["jerry", 70, -15, "90vh", "35vh"],
+];
+
 export default function Galaxy() {
   const ref = useRef(null);
 
@@ -76,12 +84,16 @@ export default function Galaxy() {
       <div className="absolute top-1/3 -right-52 size-[36rem] rounded-full bg-portal/10 blur-[140px]" />
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
-      {/* Morty perdido no espaço, atravessando a tela devagar */}
-      <img
-        src="images/icons8-morty-smith.png"
-        alt=""
-        className="absolute left-0 top-0 w-20 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-28"
-      />
+      {/* família perdida no espaço: cada um com rota, velocidade e atraso próprios */}
+      {floaters.map(([name, dur, delay, y0, y1]) => (
+        <img
+          key={name}
+          src={`images/icons8-${name}-smith.png`}
+          alt=""
+          style={{ animationDuration: `${dur}s`, animationDelay: `${delay}s`, "--y0": y0, "--y1": y1 }}
+          className="absolute left-0 top-0 w-16 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-24"
+        />
+      ))}
     </div>
   );
 }
