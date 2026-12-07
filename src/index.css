@@ -19,9 +19,8 @@
     50% { opacity: 0; }
   }
   @keyframes drift {
-    0% { transform: translate(-20vw, var(--y0, 75vh)) rotate(0deg); }
-    50% { transform: translate(45vw, 30vh) rotate(200deg); }
-    100% { transform: translate(120vw, var(--y1, 55vh)) rotate(380deg); }
+    0% { transform: translate(var(--x0), var(--y0)) rotate(0deg); }
+    100% { transform: translate(var(--x1), var(--y1)) rotate(var(--rot)); }
   }
   @keyframes ticker {
     0% { opacity: 0; transform: translateY(6px); filter: blur(3px); }
@@ -39,7 +38,11 @@ body { @apply bg-black text-neutral-200 font-sans antialiased; }
 ::selection { @apply bg-portal text-black; }
 
 /* espiral do portal gira em volta do próprio centro */
-.portal-swirl { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
+.portal-swirl, .portal-swirl-rev, .portal-breathe { transform-box: fill-box; transform-origin: center; }
+.portal-swirl { animation: spin 5s linear infinite; }
+.portal-swirl-rev { animation: spin 9s linear infinite reverse; }
+.portal-breathe { animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.04) rotate(4deg); } }
 
 /* entrada ao rolar (ver Reveal.jsx) */
 .reveal {

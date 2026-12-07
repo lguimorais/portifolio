@@ -1,13 +1,18 @@
 import { useEffect, useRef } from "react";
 
 // Fundo de galáxia: estrelas piscando em 3 camadas com parallax do mouse/scroll + estrelas cadentes.
-// [ícone, duração (s), atraso (s), altura de entrada, altura de saída]
+// [ícone, duração (s), atraso (s), início x/y, fim x/y, giro]: 2 de cada, entrando por todos os lados
 const floaters = [
-  ["morty", 60, 0, "75vh", "55vh"],
-  ["summer", 75, -30, "20vh", "80vh"],
-  ["beth", 90, -60, "50vh", "10vh"],
-  ["jerry", 70, -15, "90vh", "35vh"],
+  ["morty", 55, 0, "-15vw", "70vh", "115vw", "40vh", "380deg"],
+  ["morty", 70, -35, "110vw", "15vh", "-20vw", "85vh", "-300deg"],
+  ["summer", 65, -10, "30vw", "-20vh", "70vw", "115vh", "260deg"],
+  ["summer", 80, -50, "-15vw", "20vh", "115vw", "75vh", "-420deg"],
+  ["beth", 75, -20, "80vw", "115vh", "20vw", "-20vh", "320deg"],
+  ["beth", 90, -65, "110vw", "60vh", "-20vw", "5vh", "400deg"],
+  ["jerry", 60, -25, "-15vw", "95vh", "60vw", "-20vh", "-360deg"],
+  ["jerry", 85, -55, "55vw", "-20vh", "105vw", "110vh", "280deg"],
 ];
+
 
 export default function Galaxy() {
   const ref = useRef(null);
@@ -85,13 +90,13 @@ export default function Galaxy() {
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
       {/* família perdida no espaço: cada um com rota, velocidade e atraso próprios */}
-      {floaters.map(([name, dur, delay, y0, y1]) => (
+      {floaters.map(([name, dur, delay, x0, y0, x1, y1, rot], i) => (
         <img
-          key={name}
+          key={i}
           src={`images/icons8-${name}-smith.png`}
           alt=""
-          style={{ animationDuration: `${dur}s`, animationDelay: `${delay}s`, "--y0": y0, "--y1": y1 }}
-          className="absolute left-0 top-0 w-16 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-24"
+          style={{ animationDuration: `${dur}s`, animationDelay: `${delay}s`, "--x0": x0, "--y0": y0, "--x1": x1, "--y1": y1, "--rot": rot }}
+          className="absolute left-0 top-0 w-14 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-20"
         />
       ))}
     </div>
