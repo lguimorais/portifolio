@@ -56,22 +56,22 @@ export function Portal({ className = "" }) {
   );
 }
 
-// arma de cientista maluco, desenho original: cobre, tubo borbulhante, bobinas e faíscas
+// arma de cientista maluco, desenho original: branca, tubo borbulhante, bobinas e faíscas
 const bubbles = [[50, 0], [60, 0.6], [70, 1.1], [80, 0.3], [88, 0.9]];
 
 export function MadScienceGun({ className = "" }) {
   return (
     <svg viewBox="0 0 170 100" className={className} aria-hidden>
-      <g stroke="#2a1708" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <g stroke="#1a1d22" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         {/* cabo de madeira e gatilho */}
-        <path d="M44 56 L32 92 Q31 97 37 97 L52 97 L62 58 Z" fill="#7a4a24" />
-        <path d="M40 66 l14 -3 M38 74 l14 -3 M36 82 l14 -3" fill="none" stroke="#5a3315" strokeWidth="1.5" />
+        <path d="M44 56 L32 92 Q31 97 37 97 L52 97 L62 58 Z" fill="#d9dde3" />
+        <path d="M40 66 l14 -3 M38 74 l14 -3 M36 82 l14 -3" fill="none" stroke="#9aa1ab" strokeWidth="1.5" />
         <path d="M66 58 Q64 70 72 72" fill="none" strokeWidth="3" />
         {/* corpo de cobre */}
-        <rect x="26" y="34" width="76" height="28" rx="13" fill="#c07a3c" />
-        <path d="M34 40 h56" stroke="#f0b27a" strokeOpacity=".7" strokeWidth="3" />
+        <rect x="26" y="34" width="76" height="28" rx="13" fill="#f7f8fa" />
+        <path d="M34 40 h56" stroke="#ffffff" strokeOpacity=".9" strokeWidth="3" />
         {/* medidor com ponteiro */}
-        <circle cx="30" cy="48" r="15" fill="#8c5426" />
+        <circle cx="30" cy="48" r="15" fill="#e6e9ee" />
         <circle cx="30" cy="48" r="10" fill="#f3ead2" />
         <line x1="30" y1="48" x2="30" y2="40" stroke="#c0392b" strokeWidth="2">
           <animateTransform attributeName="transform" type="rotate" values="-50 30 48;40 30 48;-20 30 48;60 30 48;-50 30 48" dur="3s" repeatCount="indefinite" />
@@ -82,12 +82,12 @@ export function MadScienceGun({ className = "" }) {
         <rect x="47" y="20" width="46" height="10" rx="5" fill="#7ee03a" stroke="none">
           <animate attributeName="y" values="20;18.5;20" dur="1.4s" repeatCount="indefinite" />
         </rect>
-        <rect x="48" y="9" width="5" height="26" rx="2" fill="#d4a62a" />
-        <rect x="87" y="9" width="5" height="26" rx="2" fill="#d4a62a" />
+        <rect x="48" y="9" width="5" height="26" rx="2" fill="#c9ced6" />
+        <rect x="87" y="9" width="5" height="26" rx="2" fill="#c9ced6" />
         {/* cano de latão com bobinas */}
-        <rect x="100" y="40" width="40" height="14" rx="4" fill="#d4a62a" />
+        <rect x="100" y="40" width="40" height="14" rx="4" fill="#eef0f3" />
         {[108, 117, 126].map((x) => (
-          <ellipse key={x} cx={x} cy="47" rx="3.5" ry="12" fill="none" stroke="#a35f22" strokeWidth="3" />
+          <ellipse key={x} cx={x} cy="47" rx="3.5" ry="12" fill="none" stroke="#b8bec8" strokeWidth="3" />
         ))}
         {/* LEDs */}
         {[["#ff5a4e", 0], ["#97ce4c", 0.4], ["#ffc93c", 0.8]].map(([c, d], i) => (

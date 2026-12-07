@@ -237,6 +237,8 @@ function Contact() {
         © {new Date().getFullYear()} Luis Guilherme · feito com React + Tailwind · ícones por{" "}
         <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-portal">Icons8</a>
       </p>
+      {/* easter egg discreto: a arma gira ao passar o mouse */}
+      <img src="images/portal-gun.png" alt="" className="mx-auto mt-4 w-6 opacity-30 invert transition duration-500 hover:rotate-[360deg] hover:opacity-100 hover:drop-shadow-[0_0_8px_#97ce4c]" />
     </footer>
   );
 }
