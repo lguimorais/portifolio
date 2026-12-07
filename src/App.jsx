@@ -48,8 +48,10 @@ function Header() {
             </a>
           ))}
           <span className="group/gun relative ml-2 hidden items-center md:flex" aria-hidden>
-            <img src="images/portal-gun.png" alt="" className="w-7 -scale-x-100 invert animate-[gun-fire_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-fire-now_.8s_ease-in-out]" />
-            <Portal className="absolute -right-8 size-7 animate-[gun-portal_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-portal-now_.8s_ease-in-out_forwards]" />
+            {/* o espelhamento vem das keyframes gun-fire: não usar -scale-x-100 aqui (se anulam) */}
+            <img src="images/portal-gun.png" alt="" className="w-7 invert animate-[gun-fire_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-fire-now_.8s_ease-in-out]" />
+            <span className="absolute left-full top-1/2 h-0.5 w-5 origin-left rounded-full bg-portal shadow-[0_0_8px_#97ce4c] animate-[gun-beam_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-beam-now_.8s_ease-out_forwards]" />
+            <Portal className="absolute -right-12 size-7 animate-[gun-portal_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-portal-now_.8s_ease-in-out_forwards]" />
           </span>
         </nav>
       </div>
