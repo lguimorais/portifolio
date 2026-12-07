@@ -31,7 +31,12 @@ function Header() {
           <span className="grid size-9 place-items-center rounded-lg border border-white/20 transition group-hover:border-portal group-hover:text-portal">
             <i className="fa-solid fa-terminal text-sm" aria-hidden />
           </span>
-          <span className="hidden sm:inline">lguimorais<span className="animate-blink text-portal">_</span></span>
+          <span className="relative hidden items-center sm:flex">
+            <Portal className="pointer-events-none absolute -left-3 size-9 scale-0 opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100" />
+            <span className="relative inline-block origin-left group-hover:animate-[emerge_.7s_cubic-bezier(.2,.8,.2,1.2)]">
+              lguimorais<span className="animate-blink text-portal">_</span>
+            </span>
+          </span>
         </a>
         <button className="text-xl text-white md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
           <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"}`} aria-hidden />
@@ -42,6 +47,10 @@ function Header() {
               {label}
             </a>
           ))}
+          <span className="group/gun relative ml-2 hidden items-center md:flex" aria-hidden>
+            <img src="images/portal-gun.png" alt="" className="w-7 -scale-x-100 invert animate-[gun-fire_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-fire-now_.8s_ease-in-out]" />
+            <Portal className="absolute -right-8 size-7 animate-[gun-portal_6s_ease-in-out_infinite] group-hover/gun:animate-[gun-portal-now_.8s_ease-in-out_forwards]" />
+          </span>
         </nav>
       </div>
     </header>
@@ -108,7 +117,9 @@ function Hero() {
         <div className="absolute inset-0 animate-pulse-glow rounded-full bg-portal/30 blur-3xl" />
         <Portal className="absolute inset-0 size-full drop-shadow-[0_0_40px_rgba(151,206,76,0.6)]" />
         <img src="images/icons8-rick-sanchez-hero.png" alt="Rick Sanchez" className="relative w-2/3 animate-float drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]" />
-        <MadScienceGun className="absolute -bottom-4 -left-8 w-36 -rotate-12 animate-float [animation-delay:-3s] drop-shadow-[0_0_14px_rgba(151,206,76,0.5)] md:-left-14 md:w-48" />
+        <div className="absolute -bottom-6 -left-8 w-36 -rotate-[32deg] md:-left-14 md:w-48">
+          <MadScienceGun className="w-full animate-float [animation-delay:-3s] drop-shadow-[0_0_14px_rgba(151,206,76,0.5)]" />
+        </div>
       </Reveal>
     </section>
   );
@@ -239,7 +250,7 @@ function Contact() {
       </p>
       {/* easter egg discreto: passar o mouse na arma abre um mini portal ao lado */}
       <div className="group mx-auto mt-4 flex w-fit items-center gap-2">
-        <img src="images/portal-gun.png" alt="" className="w-6 opacity-30 invert transition duration-500 group-hover:-rotate-12 group-hover:opacity-100 group-hover:drop-shadow-[0_0_8px_#97ce4c]" />
+        <img src="images/portal-gun.png" alt="" className="w-6 -scale-x-100 opacity-30 invert transition duration-500 group-hover:-rotate-12 group-hover:opacity-100 group-hover:drop-shadow-[0_0_8px_#97ce4c]" />
         <span className="h-px w-0 bg-portal shadow-[0_0_6px_#97ce4c] transition-all duration-300 group-hover:w-5" />
         <Portal className="size-8 scale-0 opacity-0 transition duration-500 [transition-delay:150ms] group-hover:scale-100 group-hover:opacity-100" />
       </div>
