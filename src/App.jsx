@@ -47,13 +47,36 @@ function Header() {
   );
 }
 
+// selo do topo: troca de frase a cada 2,8s
+const status = [
+  "☕ Java + café = deploy",
+  "💼 estagiário na Medsafe",
+  "🐳 docker compose up",
+  "🏆 4º lugar na Maratona SBC",
+  "🧪 Wubba lubba dub dub!",
+  "📍 Teresina, PI",
+];
+
+function Ticker() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % status.length), 2800);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span key={i} className="inline-block animate-[ticker_2.8s_ease-in-out]" aria-live="off">
+      {status[i]}
+    </span>
+  );
+}
+
 function Hero() {
   return (
     <section id="inicio" className="mx-auto flex min-h-svh max-w-[88rem] flex-col-reverse items-center justify-center gap-12 px-5 md:px-10 pt-24 md:flex-row md:justify-between">
       <div className="text-center md:text-left">
         <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-neutral-300">
-            <span className="size-2 animate-pulse rounded-full bg-portal" /> ~/portifolio $ whoami
+          <span className="inline-flex min-w-60 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs md:justify-start text-neutral-300">
+            <span className="size-2 animate-pulse rounded-full bg-portal" /> <Ticker />
           </span>
         </Reveal>
         <div className="mt-6 min-h-[9rem] md:min-h-[11rem]">
