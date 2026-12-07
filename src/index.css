@@ -18,6 +18,11 @@
   @keyframes blink {
     50% { opacity: 0; }
   }
+  @keyframes drift {
+    0% { transform: translate(-20vw, 75vh) rotate(0deg); }
+    50% { transform: translate(45vw, 15vh) rotate(200deg); }
+    100% { transform: translate(120vw, 55vh) rotate(380deg); }
+  }
   @keyframes ticker {
     0% { opacity: 0; transform: translateY(6px); filter: blur(3px); }
     12%, 88% { opacity: 1; transform: none; filter: none; }

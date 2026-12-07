@@ -107,7 +107,7 @@ function Hero() {
       <Reveal delay={150} className="relative grid size-72 shrink-0 place-items-center md:size-96 xl:size-[28rem]">
         <div className="absolute inset-0 animate-pulse-glow rounded-full bg-portal/30 blur-3xl" />
         <Portal className="absolute inset-0 size-full drop-shadow-[0_0_40px_rgba(151,206,76,0.6)]" />
-        <img src="icons8-rick-sanchez-400.png" alt="Rick Sanchez" className="relative w-2/3 animate-float drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]" />
+        <img src="images/icons8-rick-sanchez-hero.png" alt="Rick Sanchez" className="relative w-2/3 animate-float drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]" />
         <RayGun className="absolute -bottom-2 -left-6 w-28 -rotate-12 animate-float [animation-delay:-3s] drop-shadow-[0_0_14px_rgba(151,206,76,0.5)] md:-left-10 md:w-36" />
       </Reveal>
     </section>
@@ -215,7 +215,12 @@ function Techs() {
 function Contact() {
   return (
     <footer id="contato" className="mx-auto max-w-[88rem] px-5 md:px-10 pb-12 pt-28">
-      <Reveal className="rounded-3xl border border-white/10 bg-neutral-950/60 p-10 text-center backdrop-blur-sm md:p-16">
+      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/60 p-10 pt-40 text-center backdrop-blur-sm md:p-16 md:pt-16">
+        {/* Rick espiando de dentro de um portal */}
+        <div className="group absolute -top-10 left-1/2 size-48 -translate-x-1/2 md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:translate-x-0">
+          <Portal className="absolute inset-0 size-full drop-shadow-[0_0_30px_rgba(151,206,76,0.6)]" />
+          <img src="images/icons8-rick-sanchez-comic.png" alt="" className="relative mx-auto mt-6 w-32 transition duration-500 group-hover:-translate-y-2 group-hover:rotate-6" />
+        </div>
         <p className="font-mono text-sm text-portal">05 — contato</p>
         <h2 className="mt-3 text-4xl font-bold text-white md:text-5xl">Bora construir algo?</h2>
         <p className="mx-auto mt-4 max-w-md text-neutral-400">Me chama em qualquer uma das redes abaixo.</p>
@@ -228,7 +233,10 @@ function Contact() {
           ))}
         </div>
       </Reveal>
-      <p className="mt-10 text-center font-mono text-xs text-neutral-600">© {new Date().getFullYear()} Luis Guilherme · feito com React + Tailwind</p>
+      <p className="mt-10 text-center font-mono text-xs text-neutral-600">
+        © {new Date().getFullYear()} Luis Guilherme · feito com React + Tailwind · ícones por{" "}
+        <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-portal">Icons8</a>
+      </p>
     </footer>
   );
 }

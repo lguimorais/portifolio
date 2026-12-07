@@ -76,6 +76,12 @@ export default function Galaxy() {
       <div className="absolute top-1/3 -right-52 size-[36rem] rounded-full bg-portal/10 blur-[140px]" />
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
+      {/* Morty perdido no espaço, atravessando a tela devagar */}
+      <img
+        src="images/icons8-morty-smith.png"
+        alt=""
+        className="absolute left-0 top-0 w-20 animate-[drift_60s_linear_infinite] invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] md:w-28"
+      />
     </div>
   );
 }
