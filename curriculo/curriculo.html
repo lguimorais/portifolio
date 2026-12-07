@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Currículo — Luis Guilherme de Morais Abreu</title>
+<!-- Gerar o PDF: google-chrome-stable --headless --no-pdf-header-footer --print-to-pdf=../public/curriculo-guilherme.pdf curriculo.html -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #1c1f24; font-size: 8.9pt; line-height: 1.36; }
+  .page { display: grid; grid-template-columns: 64mm 1fr; height: 297mm; overflow: hidden; }
+  aside { background: #0d0f12; color: #d7dbe0; padding: 11mm 7mm 9mm 9mm; }
+  main { padding: 10mm 10mm 8mm 9mm; }
+  h1 { font-size: 18pt; line-height: 1.1; color: #fff; letter-spacing: -.3pt; }
+  .role { margin-top: 3mm; color: #97ce4c; font-weight: 600; font-size: 10pt; }
+  aside h2 { margin: 5mm 0 2mm; font-size: 8.5pt; letter-spacing: 1.4pt; text-transform: uppercase; color: #97ce4c; }
+  aside p, aside li { font-size: 8.2pt; }
+  aside ul { list-style: none; }
+  aside li { margin-bottom: 1.1mm; }
+  aside a { color: #d7dbe0; text-decoration: none; }
+  .label { display: block; color: #8b929c; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .6pt; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tags span { border: 1px solid #2c3138; border-radius: 3px; padding: .4mm 1.6mm; font-size: 8pt; }
+  main h2 { font-size: 10pt; letter-spacing: 1.4pt; text-transform: uppercase; color: #0d0f12; border-bottom: 2px solid #97ce4c; padding-bottom: 1mm; margin: 4.5mm 0 2.2mm; }
+  main h2:first-child { margin-top: 0; }
+  .item { margin-bottom: 2.6mm; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .item h3 { font-size: 9.8pt; }
+  .when { font-size: 8.4pt; color: #5d6570; white-space: nowrap; }
+  .org { color: #3f7a12; font-weight: 600; font-size: 9pt; }
+  .item ul { margin: .8mm 0 0 4mm; }
+  .item li { margin-bottom: .4mm; }
+  .stack { color: #5d6570; font-size: 8.4pt; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <h1>Luis Guilherme de Morais Abreu</h1>
+    <p class="role">Desenvolvedor Back-end Java</p>
+
+    <h2>Contato</h2>
+    <ul>
+      <li><span class="label">Local</span>Teresina - PI</li>
+      <li><span class="label">Telefone</span>(89) 99904-8135</li>
+      <li><span class="label">E-mail</span>l.guilherme.morais0@gmail.com</li>
+      <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/luis-guilherme-m/">linkedin.com/in/luis-guilherme-m</a></li>
+      <li><span class="label">GitHub</span><a href="https://github.com/lguimorais">github.com/lguimorais</a></li>
+      <li><span class="label">Portfólio</span><a href="https://lguimorais.github.io/portifolio/">lguimorais.github.io/portifolio</a></li>
+    </ul>
+
+    <h2>Back-end</h2>
+    <div class="tags"><span>Java</span><span>POO</span><span>Spring Boot</span><span>Spring Security</span><span>APIs REST</span><span>Node.js</span><span>Python</span><span>C</span></div>
+
+    <h2>Dados</h2>
+    <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Flyway</span><span>Modelagem</span></div>
+
+    <h2>DevOps & Testes</h2>
+    <div class="tags"><span>Docker</span><span>Git</span><span>GitHub Actions</span><span>Postman</span><span>Newman</span><span>Swagger</span><span>Linux</span></div>
+
+    <h2>Front-end & Mobile</h2>
+    <div class="tags"><span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>React</span><span>HTML/CSS</span><span>Flutter</span></div>
+
+    <h2>Infraestrutura</h2>
+    <div class="tags"><span>Hardware</span><span>Redes TCP/IP</span><span>Arch/Manjaro</span><span>Windows</span></div>
+
+    <h2>Certificados</h2>
+    <ul>
+      <li><b>DIO:</b> Java Spring Boot, Node.js, GitHub Certification</li>
+      <li><b>Loiane Training:</b> Estrutura de Dados com Java</li>
+      <li><b>Curso em Vídeo:</b> Java Básico (40h)</li>
+      <li><b>Red Hat:</b> Linux · <b>Refatorando:</b> Git e GitHub</li>
+    </ul>
+  </aside>
+
+  <main>
+    <h2>Resumo</h2>
+    <p>Estudante de Engenharia de Software no iCEV e estagiário de desenvolvimento back-end na Medsafe Brasil. No dia a dia desenvolvo e mantenho APIs em Java, corrijo bugs em projetos existentes e uso Docker e Git no ciclo de entrega do time. Tenho experiência com criação e testes de APIs REST, bancos relacionais e NoSQL e pipelines de CI. Quero evoluir em Spring Boot e microsserviços.</p>
+
+    <h2>Experiência</h2>
+    <div class="item">
+      <div class="item-head"><h3>Estagiário de Desenvolvimento</h3><span class="when">jul. 2026 — atual</span></div>
+      <div class="org">Medsafe Brasil · Teresina - PI</div>
+      <ul>
+        <li>Desenvolvo e mantenho aplicações e APIs back-end em Java, corrigindo bugs e implementando melhorias em projetos existentes.</li>
+        <li>Uso Docker nos ambientes de desenvolvimento e Git no versionamento das entregas do time.</li>
+        <li>Participo da manutenção evolutiva dos sistemas internos, da análise do problema à correção.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Estagiário de TI</h3><span class="when">mai. 2025 — mar. 2026</span></div>
+      <div class="org">Centro de Ensino Grau Técnico · Teresina - PI</div>
+      <ul>
+        <li>Desenvolvi automações em JavaScript (Google Apps Script) que otimizaram rotinas internas da equipe.</li>
+        <li>Coordenei a equipe de TI do Feirão de Empregabilidade: formulário integrado a planilha para os dados dos participantes e página de links do evento.</li>
+        <li>Atendi chamados de suporte e manutenção de computadores de alunos e colaboradores.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Ligante</h3><span class="when">out. 2024 — atual</span></div>
+      <div class="org">LAESA — Liga Acadêmica de Engenharia de Software Aplicada (iCEV)</div>
+      <p>Soluções back-end para as atividades da liga e participação em projetos acadêmicos e técnicos.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Manutenção de Computadores</h3><span class="when">jan. 2022 — dez. 2023</span></div>
+      <div class="org">Autônomo · Valença do Piauí - PI</div>
+      <p>Montagem, diagnóstico e reparo de hardware, instalação de sistemas, redes e suporte técnico na escola onde estudava.</p>
+    </div>
+
+    <h2>Formação</h2>
+    <div class="item">
+      <div class="item-head"><h3>Bacharelado em Engenharia de Software</h3><span class="when">2024 — 2028</span></div>
+      <div class="org">iCEV — Instituto de Ensino Superior</div>
+    </div>
+
+    <h2>Projetos</h2>
+    <div class="item">
+      <div class="item-head"><h3>Petstore API Automation</h3><span class="stack">Postman · Newman · GitHub Actions</span></div>
+      <p>Testes automatizados de 16 endpoints REST da Swagger Petstore (Pet, Store, User) rodando em pipeline de CI a cada push.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Simulador de Coleta de Lixo</h3><span class="stack">Java · Estruturas de Dados</span></div>
+      <p>Simulação da coleta de lixo de Teresina com caminhões, estações de transferência e relatório final, usando lista e fila implementadas do zero.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>SoundSearch</h3><span class="stack">Flutter · Dart</span></div>
+      <p>App de descoberta musical para a rádio universitária do iCEV: busca, prévias de 30s e playlist de sugestões salva no dispositivo.</p>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>Monitor de Notícias de IA no Piauí</h3><span class="stack">Python</span></div>
+      <p>Coleta notícias via RSS do Google Notícias, classifica o sentimento e apresenta os resultados em tabela e gráfico.</p>
+    </div>
+
+    <h2>Conquistas</h2>
+    <ul style="margin-left:4mm">
+      <li><b>4º lugar na Maratona de Programação SBC</b> — sede iCEV, 2025 (equipe “Na Minha Máquina Roda”).</li>
+      <li>Liderança da equipe de TI do Feirão de Empregabilidade do Grau Técnico.</li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>
