@@ -1,4 +1,4 @@
-// Desenhos originais em SVG: portal verde, arma de raios e astronauta.
+// Desenhos originais em SVG: portal verde e arma de raios.
 
 export function Portal({ className = "" }) {
   return (
@@ -46,31 +46,6 @@ export function RayGun({ className = "" }) {
       </g>
       <circle cx="108" cy="28" r="7" fill="#c6f26b" className="animate-pulse" />
       <circle cx="108" cy="28" r="14" fill="#97ce4c" opacity=".25" className="animate-pulse" />
-    </svg>
-  );
-}
-
-// astronauta de bolso, personagem original
-export function Astronaut({ className = "" }) {
-  return (
-    <svg viewBox="0 0 140 160" className={className} aria-hidden>
-      <g stroke="#0b0b0b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
-        <rect x="38" y="70" width="64" height="44" rx="14" fill="#9aa0ad" />
-        <path d="M42 96 Q18 92 12 72" fill="none" stroke="#e9ecf2" strokeWidth="14" />
-        <path d="M98 100 Q120 106 128 90" fill="none" stroke="#e9ecf2" strokeWidth="14" />
-        <path d="M58 120 L48 150" fill="none" stroke="#e9ecf2" strokeWidth="16" />
-        <path d="M84 120 L96 148" fill="none" stroke="#e9ecf2" strokeWidth="16" />
-        <rect x="44" y="82" width="52" height="46" rx="16" fill="#f4f6fa" />
-        <rect x="58" y="94" width="24" height="12" rx="3" fill="#2a2f3a" />
-        <circle cx="64" cy="100" r="2" fill="#97ce4c" stroke="none" />
-        <circle cx="72" cy="100" r="2" fill="#ff5a4e" stroke="none" />
-        <circle cx="70" cy="50" r="38" fill="#f4f6fa" />
-        <path d="M70 12 V2" />
-        <circle cx="70" cy="2" r="4" fill="#97ce4c" />
-        <rect x="42" y="34" width="56" height="34" rx="17" fill="#141824" />
-      </g>
-      <path d="M50 44 Q58 36 72 38" fill="none" stroke="#97ce4c" strokeOpacity=".8" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="88" cy="56" r="3" fill="#ffffff" fillOpacity=".6" />
     </svg>
   );
 }
