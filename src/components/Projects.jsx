@@ -87,7 +87,7 @@ export default function Projects() {
               target="_blank"
               rel="noreferrer"
               onMouseMove={onMove}
-              className="spotlight group flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-950/60 p-6 backdrop-blur-sm transition duration-500 hover:-translate-y-1.5 hover:border-portal/50 hover:shadow-[0_20px_60px_-20px] hover:shadow-portal/40"
+              className="spotlight group flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-950/85 p-6 transition duration-500 hover:-translate-y-1.5 hover:border-portal/50 hover:shadow-[0_20px_60px_-20px] hover:shadow-portal/40"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="flex items-center gap-3">

@@ -25,16 +25,16 @@ export function Portal({ className = "" }) {
           <stop offset="1" stopColor="#1d4d08" stopOpacity="0" />
         </radialGradient>
         {/* borda "líquida" do portal */}
+        <clipPath id="portal-clip"><circle cx="100" cy="100" r="84" /></clipPath>
         <filter id="portal-wobble">
-          <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3">
-            <animate attributeName="baseFrequency" dur="6s" values=".03;.055;.03" repeatCount="indefinite" />
-          </feTurbulence>
+          <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" />
           <feDisplacementMap in="SourceGraphic" scale="16" />
         </filter>
       </defs>
       <g className="portal-breathe">
-        <g filter="url(#portal-wobble)">
-          <circle cx="100" cy="100" r="92" fill="url(#portal-fill)" />
+        {/* filtro só no disco estático: o navegador calcula uma vez e reaproveita */}
+        <circle cx="100" cy="100" r="92" fill="url(#portal-fill)" filter="url(#portal-wobble)" />
+        <g clipPath="url(#portal-clip)">
           <g className="portal-swirl" fill="none" strokeLinecap="round">
             {[0, 2.1, 4.2].map((o) => (
               <path key={o} d={spiral(1.6, o)} stroke="#1f6b0c" strokeOpacity=".55" strokeWidth="9" />

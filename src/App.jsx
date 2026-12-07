@@ -25,7 +25,7 @@ function Header() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition duration-500 ${scrolled ? "border-b border-white/10 bg-black/60 backdrop-blur-xl" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition duration-500 ${scrolled ? "border-b border-white/10 bg-black/85 md:bg-black/60 md:backdrop-blur-xl" : ""}`}>
       <div className="mx-auto flex max-w-[88rem] items-center justify-between px-5 md:px-10 py-4">
         <a href="#inicio" className="group flex items-center gap-2 font-mono text-white" aria-label="Início">
           <span className="grid size-9 place-items-center rounded-lg border border-white/20 transition group-hover:border-portal group-hover:text-portal">
@@ -41,7 +41,7 @@ function Header() {
         <button className="text-xl text-white md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
           <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"}`} aria-hidden />
         </button>
-        <nav className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-white/10 bg-black/90 p-4 backdrop-blur-xl md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
+        <nav className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-white/10 bg-black/95 p-4 md:backdrop-blur-xl md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}>
           {nav.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="relative rounded-full px-4 py-2 text-sm text-neutral-300 transition hover:bg-white/5 hover:text-white">
               {label}
@@ -117,10 +117,10 @@ function Hero() {
       {/* Rick saindo do portal, com a arma de cientista maluco flutuando ao lado */}
       <Reveal delay={150} className="relative grid size-72 shrink-0 place-items-center md:size-96 xl:size-[28rem]">
         <div className="absolute inset-0 animate-pulse-glow rounded-full bg-portal/30 blur-3xl" />
-        <Portal className="absolute inset-0 size-full drop-shadow-[0_0_40px_rgba(151,206,76,0.6)]" />
+        <Portal className="absolute inset-0 size-full md:drop-shadow-[0_0_40px_rgba(151,206,76,0.6)]" />
         <img src="images/icons8-rick-sanchez-hero.png" alt="Rick Sanchez" className="relative w-2/3 animate-float drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]" />
         <div className="absolute -bottom-6 -left-8 w-36 -rotate-[32deg] md:-left-14 md:w-48">
-          <MadScienceGun className="w-full animate-float [animation-delay:-3s] drop-shadow-[0_0_14px_rgba(151,206,76,0.5)]" />
+          <MadScienceGun className="w-full animate-float [animation-delay:-3s] md:drop-shadow-[0_0_14px_rgba(151,206,76,0.5)]" />
         </div>
       </Reveal>
     </section>
@@ -160,7 +160,7 @@ function About() {
         </Reveal>
         <ul className="space-y-4">
           {facts.map(([icon, title, sub], i) => (
-            <Reveal as="li" key={title} delay={150 + i * 100} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-neutral-950/60 p-5 backdrop-blur-sm transition duration-300 hover:border-white/25">
+            <Reveal as="li" key={title} delay={150 + i * 100} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-neutral-950/85 p-5 transition duration-300 hover:border-white/25">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-portal/10 text-xl text-portal">
                 <i className={icon} aria-hidden />
               </span>
@@ -208,7 +208,7 @@ function Techs() {
       <SectionTitle n="03" kicker="tecnologias" title="Minha stack" />
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {techGroups.map((g, gi) => (
-          <Reveal key={g.title} delay={gi * 100} className="rounded-2xl border border-white/10 bg-neutral-950/60 p-6 backdrop-blur-sm">
+          <Reveal key={g.title} delay={gi * 100} className="rounded-2xl border border-white/10 bg-neutral-950/85 p-6">
             <h3 className="font-mono text-sm uppercase tracking-widest text-neutral-500">{g.title}</h3>
             <ul className="mt-5 flex flex-wrap gap-3">
               {g.items.map(([name, icon]) => (
@@ -228,10 +228,10 @@ function Techs() {
 function Contact() {
   return (
     <footer id="contato" className="mx-auto max-w-[88rem] px-5 md:px-10 pb-12 pt-28">
-      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/60 p-10 pt-40 text-center backdrop-blur-sm md:p-16 md:pt-16">
+      <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/85 p-10 pt-40 text-center md:p-16 md:pt-16">
         {/* Rick espiando de dentro de um portal */}
         <div className="group absolute -top-10 left-1/2 size-48 -translate-x-1/2 md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:translate-x-0">
-          <Portal className="absolute inset-0 size-full drop-shadow-[0_0_30px_rgba(151,206,76,0.6)]" />
+          <Portal className="absolute inset-0 size-full md:drop-shadow-[0_0_30px_rgba(151,206,76,0.6)]" />
           <img src="images/icons8-rick-sanchez-comic.png" alt="" className="relative mx-auto mt-6 w-32 transition duration-500 group-hover:-translate-y-2 group-hover:rotate-6" />
         </div>
         <p className="font-mono text-sm text-portal">05 — contato</p>

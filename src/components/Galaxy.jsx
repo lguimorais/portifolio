@@ -53,11 +53,12 @@ export default function Galaxy() {
     };
 
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
       w = innerWidth; h = innerHeight;
+      const mobile = w < 768;
+      const dpr = Math.min(devicePixelRatio || 1, mobile ? 1 : 2);
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = Array.from({ length: Math.round((w * h) / 2600) }, () => {
+      stars = Array.from({ length: Math.round((w * h) / (mobile ? 4500 : 2600)) }, () => {
         const z = Math.random() ** 2; // maioria distante e pequena
         return {
           x: Math.random() * w, y: Math.random() * h, z,
@@ -79,7 +80,7 @@ export default function Galaxy() {
         const a = 0.35 + 0.65 * Math.abs(Math.sin(s.phase + (t / 1000) * s.speed));
         ctx.fillStyle = `rgba(${s.tint},${a})`;
         ctx.beginPath(); ctx.arc(px, py, s.r, 0, Math.PI * 2); ctx.fill();
-        if (s.r > 1.4) { // halo nas mais brilhantes
+        if (s.r > 1.4 && w >= 768) { // halo nas mais brilhantes (só desktop)
           ctx.fillStyle = `rgba(${s.tint},${a * 0.12})`;
           ctx.beginPath(); ctx.arc(px, py, s.r * 4, 0, Math.PI * 2); ctx.fill();
         }
@@ -124,7 +125,7 @@ export default function Galaxy() {
           ref={(el) => (imgs.current[i] = el)}
           src={`images/icons8-${name}.png`}
           alt=""
-          className="absolute left-0 top-0 w-14 invert drop-shadow-[0_0_16px_rgba(151,206,76,0.8)] will-change-transform md:w-20"
+          className="absolute left-0 top-0 w-14 invert will-change-transform md:w-20 md:drop-shadow-[0_0_16px_rgba(151,206,76,0.8)]"
         />
       ))}
     </div>
