@@ -233,12 +233,16 @@ function Contact() {
           ))}
         </div>
       </Reveal>
+      {/* Créditos: ícones do Rick, da família e da arma por Icons8 — https://icons8.com */}
       <p className="mt-10 text-center font-mono text-xs text-neutral-600">
-        © {new Date().getFullYear()} Luis Guilherme · feito com React + Tailwind · ícones por{" "}
-        <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-portal">Icons8</a>
+        © {new Date().getFullYear()} Luis Guilherme · feito com React + Tailwind
       </p>
-      {/* easter egg discreto: a arma gira ao passar o mouse */}
-      <img src="images/portal-gun.png" alt="" className="mx-auto mt-4 w-6 opacity-30 invert transition duration-500 hover:rotate-[360deg] hover:opacity-100 hover:drop-shadow-[0_0_8px_#97ce4c]" />
+      {/* easter egg discreto: passar o mouse na arma abre um mini portal ao lado */}
+      <div className="group mx-auto mt-4 flex w-fit items-center gap-2">
+        <img src="images/portal-gun.png" alt="" className="w-6 opacity-30 invert transition duration-500 group-hover:-rotate-12 group-hover:opacity-100 group-hover:drop-shadow-[0_0_8px_#97ce4c]" />
+        <span className="h-px w-0 bg-portal shadow-[0_0_6px_#97ce4c] transition-all duration-300 group-hover:w-5" />
+        <Portal className="size-8 scale-0 opacity-0 transition duration-500 [transition-delay:150ms] group-hover:scale-100 group-hover:opacity-100" />
+      </div>
     </footer>
   );
 }
