@@ -230,9 +230,9 @@ function Contact() {
     <footer id="contato" className="mx-auto max-w-[88rem] px-5 md:px-10 pb-12 pt-28">
       <Reveal className="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/85 p-10 pt-40 text-center md:p-16 md:pt-16">
         {/* Rick espiando de dentro de um portal */}
-        <div className="group absolute -top-10 left-1/2 size-48 -translate-x-1/2 md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:translate-x-0">
+        <div className="group absolute top-2 left-1/2 size-36 -translate-x-1/2 md:size-48 md:left-auto md:right-10 md:top-1/2 md:-translate-y-1/2 md:translate-x-0">
           <Portal className="absolute inset-0 size-full md:drop-shadow-[0_0_30px_rgba(151,206,76,0.6)]" />
-          <img src="images/icons8-rick-sanchez-comic.png" alt="" className="relative mx-auto mt-6 w-32 transition duration-500 group-hover:-translate-y-2 group-hover:rotate-6" />
+          <img src="images/icons8-rick-sanchez-comic.png" alt="" className="relative mx-auto mt-5 w-24 invert drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] transition duration-500 md:mt-6 md:w-32 group-hover:-translate-y-2 group-hover:rotate-6" />
         </div>
         <p className="font-mono text-sm text-portal">05 — contato</p>
         <h2 className="mt-3 text-4xl font-bold text-white md:text-5xl">Bora construir algo?</h2>
