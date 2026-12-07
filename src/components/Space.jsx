@@ -1,4 +1,4 @@
-// Desenhos originais em SVG: portal verde e arma de raios.
+// Desenhos originais em SVG: portal verde e arma de cientista maluco.
 
 // braço de espiral arquimediana em volta do centro (100,100)
 const spiral = (turn, offset) =>
@@ -56,20 +56,61 @@ export function Portal({ className = "" }) {
   );
 }
 
-// arma de raios retrô, desenho original
-export function RayGun({ className = "" }) {
+// arma de cientista maluco, desenho original: cobre, tubo borbulhante, bobinas e faíscas
+const bubbles = [[50, 0], [60, 0.6], [70, 1.1], [80, 0.3], [88, 0.9]];
+
+export function MadScienceGun({ className = "" }) {
   return (
-    <svg viewBox="0 0 130 70" className={className} aria-hidden>
-      <g stroke="#0b0b0b" strokeWidth="2" strokeLinejoin="round">
-        <path d="M30 40 Q24 56 30 66 L44 66 Q40 54 46 40 Z" fill="#5b5f6b" />
-        <ellipse cx="46" cy="28" rx="30" ry="16" fill="#c9ccd6" />
-        <rect x="70" y="22" width="30" height="12" rx="3" fill="#9aa0ad" />
-        <circle cx="78" cy="28" r="9" fill="none" stroke="#97ce4c" strokeWidth="3" />
-        <circle cx="90" cy="28" r="7" fill="none" stroke="#97ce4c" strokeWidth="3" />
-        <path d="M24 22 Q38 10 56 14" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="3" />
+    <svg viewBox="0 0 170 100" className={className} aria-hidden>
+      <g stroke="#2a1708" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+        {/* cabo de madeira e gatilho */}
+        <path d="M44 56 L32 92 Q31 97 37 97 L52 97 L62 58 Z" fill="#7a4a24" />
+        <path d="M40 66 l14 -3 M38 74 l14 -3 M36 82 l14 -3" fill="none" stroke="#5a3315" strokeWidth="1.5" />
+        <path d="M66 58 Q64 70 72 72" fill="none" strokeWidth="3" />
+        {/* corpo de cobre */}
+        <rect x="26" y="34" width="76" height="28" rx="13" fill="#c07a3c" />
+        <path d="M34 40 h56" stroke="#f0b27a" strokeOpacity=".7" strokeWidth="3" />
+        {/* medidor com ponteiro */}
+        <circle cx="30" cy="48" r="15" fill="#8c5426" />
+        <circle cx="30" cy="48" r="10" fill="#f3ead2" />
+        <line x1="30" y1="48" x2="30" y2="40" stroke="#c0392b" strokeWidth="2">
+          <animateTransform attributeName="transform" type="rotate" values="-50 30 48;40 30 48;-20 30 48;60 30 48;-50 30 48" dur="3s" repeatCount="indefinite" />
+        </line>
+        <circle cx="30" cy="48" r="1.8" fill="#2a1708" />
+        {/* tubo de vidro com líquido verde */}
+        <rect x="44" y="12" width="52" height="20" rx="10" fill="#97ce4c" fillOpacity=".18" stroke="#d8f5ff" />
+        <rect x="47" y="20" width="46" height="10" rx="5" fill="#7ee03a" stroke="none">
+          <animate attributeName="y" values="20;18.5;20" dur="1.4s" repeatCount="indefinite" />
+        </rect>
+        <rect x="48" y="9" width="5" height="26" rx="2" fill="#d4a62a" />
+        <rect x="87" y="9" width="5" height="26" rx="2" fill="#d4a62a" />
+        {/* cano de latão com bobinas */}
+        <rect x="100" y="40" width="40" height="14" rx="4" fill="#d4a62a" />
+        {[108, 117, 126].map((x) => (
+          <ellipse key={x} cx={x} cy="47" rx="3.5" ry="12" fill="none" stroke="#a35f22" strokeWidth="3" />
+        ))}
+        {/* LEDs */}
+        {[["#ff5a4e", 0], ["#97ce4c", 0.4], ["#ffc93c", 0.8]].map(([c, d], i) => (
+          <circle key={c} cx={58 + i * 10} cy="54" r="2.6" fill={c} stroke="none">
+            <animate attributeName="opacity" values="1;.2;1" dur="1.2s" begin={`${d}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
       </g>
-      <circle cx="108" cy="28" r="7" fill="#c6f26b" className="animate-pulse" />
-      <circle cx="108" cy="28" r="14" fill="#97ce4c" opacity=".25" className="animate-pulse" />
+      {/* bolhas subindo no tubo */}
+      {bubbles.map(([x, d]) => (
+        <circle key={x} cx={x} r="1.8" fill="#f4ffd6">
+          <animate attributeName="cy" values="29;15" dur="1.5s" begin={`${d}s`} repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin={`${d}s`} repeatCount="indefinite" />
+        </circle>
+      ))}
+      {/* ponta brilhando e faíscas elétricas */}
+      <circle cx="146" cy="47" r="7" fill="#e9ffb8" className="animate-pulse" />
+      <circle cx="146" cy="47" r="14" fill="#97ce4c" opacity=".3" className="animate-pulse" />
+      {["M150 40 l6 -6 l-3 -1 l7 -7", "M152 50 l7 3 l-2 2 l8 3", "M148 36 l-2 -8 l3 1 l-1 -7"].map((d, i) => (
+        <path key={d} d={d} fill="none" stroke="#e9ffb8" strokeWidth="1.6" strokeLinecap="round">
+          <animate attributeName="opacity" values="0;1;0;0" dur="0.9s" begin={`${i * 0.3}s`} repeatCount="indefinite" />
+        </path>
+      ))}
     </svg>
   );
 }
