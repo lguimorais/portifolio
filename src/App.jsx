@@ -3,6 +3,7 @@ import Galaxy from "./components/Galaxy.jsx";
 import Reveal from "./components/Reveal.jsx";
 import Typewriter from "./components/Typewriter.jsx";
 import Projects from "./components/Projects.jsx";
+import { Portal, RayGun } from "./components/Space.jsx";
 import { experience, socials, techGroups } from "./data.js";
 
 const nav = [
@@ -53,7 +54,7 @@ const status = [
   "💼 estagiário na Medsafe",
   "🐳 docker compose up",
   "🏆 4º lugar na Maratona SBC",
-  "🧪 Wubba lubba dub dub!",
+  "🧪 ciência maluca em andamento",
   "📍 Teresina, PI",
 ];
 
@@ -102,12 +103,12 @@ function Hero() {
         </Reveal>
       </div>
 
-      {/* personagem flutuando dentro de um "portal" */}
-      <Reveal delay={150} className="relative grid size-64 shrink-0 place-items-center md:size-96 xl:size-[28rem]">
-        <div className="absolute inset-0 animate-pulse-glow rounded-full bg-portal/25 blur-3xl" />
-        <div className="absolute inset-4 animate-spin-slow rounded-full border border-dashed border-portal/40" />
-        <div className="absolute inset-10 animate-spin-slow rounded-full border border-white/10 [animation-direction:reverse]" />
-        <img src="icons8-rick-sanchez-400.png" alt="Rick Sanchez" className="relative w-3/4 animate-float drop-shadow-[0_0_30px_rgba(151,206,76,0.35)]" />
+      {/* Rick saindo do portal, com uma arma de raios flutuando ao lado */}
+      <Reveal delay={150} className="relative grid size-72 shrink-0 place-items-center md:size-96 xl:size-[28rem]">
+        <div className="absolute inset-0 animate-pulse-glow rounded-full bg-portal/30 blur-3xl" />
+        <Portal className="absolute inset-0 size-full drop-shadow-[0_0_40px_rgba(151,206,76,0.6)]" />
+        <img src="icons8-rick-sanchez-400.png" alt="Rick Sanchez" className="relative w-2/3 animate-float drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]" />
+        <RayGun className="absolute -bottom-2 -left-6 w-28 -rotate-12 animate-float [animation-delay:-3s] drop-shadow-[0_0_14px_rgba(151,206,76,0.5)] md:-left-10 md:w-36" />
       </Reveal>
     </section>
   );

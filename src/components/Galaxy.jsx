@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Astronaut } from "./Space.jsx";
 
 // Fundo de galáxia: estrelas piscando em 3 camadas com parallax do mouse/scroll + estrelas cadentes.
 export default function Galaxy() {
@@ -76,6 +77,10 @@ export default function Galaxy() {
       <div className="absolute top-1/3 -right-52 size-[36rem] rounded-full bg-portal/10 blur-[140px]" />
       <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-fuchsia-900/15 blur-[130px]" />
       <canvas ref={ref} className="absolute inset-0 size-full" />
+      {/* astronauta perdido no espaço, atravessando a tela devagar */}
+      <div className="absolute left-0 top-0 w-20 animate-[drift_60s_linear_infinite] opacity-90 md:w-28">
+        <Astronaut className="w-full drop-shadow-[0_0_18px_rgba(159,211,255,0.35)]" />
+      </div>
     </div>
   );
 }
