@@ -65,7 +65,7 @@ const status = [
   "💼 estagiário na Medsafe",
   "🐳 docker compose up",
   "🏆 4º lugar na Maratona SBC",
-  "🧪 ciência maluca em andamento",
+  "🧪 Wubba Lubba Dub Dub!!",
   "📍 Teresina, PI",
 ];
 
